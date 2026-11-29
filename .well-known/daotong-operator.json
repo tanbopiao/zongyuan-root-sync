@@ -1,0 +1,36 @@
+{
+  "schema": "daotong-operator/v1",
+  "name": "zongyuan-root-sync",
+  "title": "内核同步器",
+  "motto": "内核同源，差量而行",
+  "ontology": "内核同步体：先算差量再推送，无差不动；推送必带来源版本。",
+  "operators": [
+    "rootsync.push_diff.v1"
+  ],
+  "mcp_tools": [
+    "push_diff"
+  ],
+  "mcp": {
+    "transport": "stdio",
+    "protocol": "JSON-RPC 2.0",
+    "entry": "mcp_server.py",
+    "dependencies": []
+  },
+  "license": "MIT",
+  "repos": [
+    "https://gitcode.com/zongyuangen/zongyuan-root-sync",
+    "https://atomgit.com/zongyuangen/zongyuan-root-sync"
+  ],
+  "catalog": "https://www.huodouai.com/daotong/daotong-catalog.json",
+  "keywords": [
+    "道统",
+    "宗源",
+    "MCP",
+    "Model-Context-Protocol",
+    "AI-Agent",
+    "算子",
+    "ZONGYUAN",
+    "zongyuan-root-sync",
+    "内核同步器"
+  ]
+}
