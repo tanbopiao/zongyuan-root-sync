@@ -1,9 +1,23 @@
-[project]
-name = "zongyuan_root_sync"
-version = "0.1.0"
-description = "ZONGYUAN-ROOT 同步器（内核同源，差量而行）"
-requires-python = ">=3.9"
-
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "zongyuan-root-sync"
+version = "0.1.0"
+description = "ZONGYUAN-ROOT 同步器：Lamport 时钟、冲突仲裁、墓碑标记、可重放状态同步 | Multi-node state sync MCP: Lamport clocks, conflict arbitration, tombstones, replay-verified state"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "tanbopiao" }]
+keywords = ["mcp", "sync", "lamport", "multi-agent", "state"]
+
+[project.urls]
+Homepage = "https://www.huodouai.com"
+Repository = "https://github.com/tanbopiao/zongyuan-root-sync"
+
+[tool.setuptools]
+py-modules = ["mcp_server"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
