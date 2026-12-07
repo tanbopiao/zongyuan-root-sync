@@ -1,24 +1,80 @@
-# ZONGYUAN-ROOT 同步器 · zongyuan-root-sync
+# zongyuan-root-sync
 
-> 铭文：内核同源，差量而行
+[![PyPI version](https://img.shields.io/pypi/v/zongyuan-root-sync.svg)](https://pypi.org/project/zongyuan-root-sync/)
+[![Downloads](https://img.shields.io/pypi/dm/zongyuan-root-sync.svg)](https://pypistats.org/packages/zongyuan-root-sync)
+[![License](https://img.shields.io/pypi/l/zongyuan-root-sync.svg)](https://pypi.org/project/zongyuan-root-sync/)
+[![Python](https://img.shields.io/pypi/pyversions/zongyuan-root-sync.svg)](https://pypi.org/project/zongyuan-root-sync/)
 
-## 逻辑本体
+
+> **State sync for autonomous agent kernels** — push only what changed, verify everything that moved.
+>
+> 自治智能体内核的状态同步器：先算差量再推送，无差不动；推送必带来源版本，回滚有据。
+
+[English](#english) | [中文](#中文)
+
+---
+
+## English
+
+Autonomous agent kernels accumulate state — operator registries, truth caches, catalogs. Keeping two or more kernel instances in sync raises three classic problems: **shipping the whole state when only a slice changed**, **concurrent writes racing each other**, and **no way to prove what was applied or roll it back**.
+
+zongyuan-root-sync addresses all three:
+
+| Capability | What it does |
+|---|---|
+| **Diff-based push** | Computes the delta first; nothing moves when nothing changed |
+| **Lamport clocks** | Causal ordering across nodes, so concurrent writes resolve deterministically |
+| **Conflict arbitration** | Explicit rules for conflicting writes instead of silent last-write-wins |
+| **Tombstones** | Deletions propagate as markers, not silent omissions |
+| **Replay-verified rollback** | Every push carries its source version — roll back with proof |
+
+Runs as an **MCP server over stdio** — plug it into Claude Desktop, OpenCode, Cline, or any MCP client. Pure Python standard library, zero third-party dependencies.
+
+## Quick Start
+
+```bash
+pip install zongyuan-root-sync
+```
+
+```json
+{
+  "mcpServers": {
+    "zongyuan-root-sync": {
+      "command": "zongyuan-root-sync"
+    }
+  }
+}
+```
+
+### MCP Tools
+
+| Tool | What it does | Data source |
+|---|---|---|
+| `push_diff` | Kernel diff operator `rootsync.push_diff.v1` | input dict |
+| `catalog_query` | Read the operator catalog (keyword filter supported) | local `daotong-catalog.json` |
+| `truth_read` | List or read truth-cache JSON (read-only) | local truth-cache directory |
+
+## 中文
 
 内核同步体：先算差量再推送，无差不动；推送必带来源版本，回滚有据。
 
-## 架构
+### 上游来源
+
+本包由 ZONGYUAN-ROOT 真内核出包。发布包只含对外能力，不含内核私有数据；运行时通过本机路径读取目录与真值缓存。
+
+### 架构
 
 ```
+src/zongyuan_root_sync/server.py # MCP stdio 服务入口（push_diff / catalog_query / truth_read）
 src/zongyuan_root_sync/core.py   # 核心算子
-mcp_server.py # MCP stdio 服务入口
-tests/test_core.py
+mcp_server.py                    # 仓库直跑入口（python3 mcp_server.py）
 ```
 
-## 算子注册
+### 算子注册
 
 - `rootsync.push_diff.v1`
 
-## 用法
+### 用法
 
 ```
 python3 mcp_server.py（stdio）
@@ -33,15 +89,15 @@ python3 mcp_server.py（stdio）
 <!-- daotong-oss -->
 ## Open Source · 开源信息
 
-**English**: 内核同步器 (zongyuan-root-sync) — part of the ZONGYUAN Daotong operator suite. 内核同步体：先算差量再推送，无差不动；推送必带来源版本。 Ships with a zero-dependency MCP server (stdio JSON-RPC 2.0).
+**English**: Kernel state sync (zongyuan-root-sync) — part of the ZONGYUAN Daotong operator suite. Diff-based push: nothing moves when nothing changed; every push carries its source version. Ships with a zero-dependency MCP server (stdio JSON-RPC 2.0).
 
 - **License / 许可证**: MIT
-- **快速开始 / Quick Start**: `python3 mcp_server.py`（MCP stdio：initialize → tools/list → tools/call，无外部依赖）
+- **快速开始 / Quick Start**: `pip install zongyuan-root-sync`（MCP stdio：initialize → tools/list → tools/call，无外部依赖）
 - **算子 / Operators**: `rootsync.push_diff.v1`
-- **MCP 工具 / Tools**: `push_diff`
+- **MCP 工具 / Tools**: `push_diff` · `catalog_query` · `truth_read`
 - **关键词 / Keywords**: 道统、宗源、MCP、Model-Context-Protocol、AI-Agent、算子、ZONGYUAN、zongyuan-root-sync、内核同步器
 - **总目录 / Catalog**: https://www.huodouai.com/daotong/ ｜ [机器可读目录](https://www.huodouai.com/daotong/daotong-catalog.json) ｜ [Agent 入口](https://www.huodouai.com/daotong/llms.txt)
-- **仓库 / Repos**: https://gitcode.com/zongyuangen/zongyuan-root-sync · https://atomgit.com/zongyuangen/zongyuan-root-sync
+- **仓库 / Repos**: https://github.com/tanbopiao/zongyuan-root-sync · https://atomgit.com/zongyuangen/zongyuan-root-sync
 
 <!-- ECOSYSTEM:START -->
 ---
